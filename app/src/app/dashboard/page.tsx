@@ -8,6 +8,10 @@ const API = "/api";
 
 type Tab = "overview" | "fleet" | "mine" | "shop" | "staking" | "marketplace" | "history";
 
+const ENV_COSTS: Record<string, number> = {
+  bronze: 2000, silver: 10000, gold: 50000,
+};
+
 interface UserData {
   id: number;
   wallet_address: string;
@@ -81,6 +85,22 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [minedAmount, setMinedAmount] = useState(0);
+  const [envCosts, setEnvCosts] = useState<Record<string, number>>(ENV_COSTS);
+
+  useEffect(() => {
+    fetch(`${API}/game/config`)
+      .then(r => r.json())
+      .then((cfg: Record<string, string>) => {
+        if (cfg.envelopeBronzeCost) {
+          setEnvCosts({
+            bronze: parseInt(cfg.envelopeBronzeCost) || 2000,
+            silver: parseInt(cfg.envelopeSilverCost) || 10000,
+            gold: parseInt(cfg.envelopeGoldCost) || 50000,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const headers = (): Record<string, string> => ({
     "Content-Type": "application/json",
@@ -414,23 +434,26 @@ export default function DashboardPage() {
             {/* Envelopes */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { type: "bronze", cost: 2000, ships: "Common to Rare", color: "border-[#b2bec3]", btnColor: "bg-[#b2bec3] text-black" },
-                { type: "silver", cost: 10000, ships: "Rare to Epic", color: "border-[#00cec9]", btnColor: "bg-[#00cec9] text-black" },
-                { type: "gold", cost: 50000, ships: "Epic to Legendary", color: "border-[#fdcb6e]", btnColor: "bg-[#fdcb6e] text-black" },
-              ].map((env) => (
+                { type: "bronze", ships: "Common to Rare", color: "border-[#b2bec3]", btnColor: "bg-[#b2bec3] text-black" },
+                { type: "silver", ships: "Rare to Epic", color: "border-[#00cec9]", btnColor: "bg-[#00cec9] text-black" },
+                { type: "gold", ships: "Epic to Legendary", color: "border-[#fdcb6e]", btnColor: "bg-[#fdcb6e] text-black" },
+              ].map((env) => {
+                const cost = envCosts[env.type] || ENV_COSTS[env.type];
+                return (
                 <div key={env.type} className={`bg-[#1a1a3e] rounded-xl p-4 border-2 ${env.color}`}>
                   <h3 className="font-bold text-lg capitalize mb-1">{env.type}</h3>
-                  <p className="text-sm text-gray-400 mb-1">{env.cost.toLocaleString()} $COSMIC</p>
+                  <p className="text-sm text-gray-400 mb-1">{cost.toLocaleString()} $COSMIC</p>
                   <p className="text-xs text-gray-500 mb-4">{env.ships}</p>
                   <button
                     onClick={() => call("/game/buy-envelope", { type: env.type }, `Bought ${env.type} envelope!`)}
-                    disabled={loading || user.cosmic_balance < env.cost}
+                    disabled={loading || user.cosmic_balance < cost}
                     className={`w-full py-2 rounded-xl font-bold text-sm disabled:opacity-30 ${env.btnColor}`}
                   >
                     {loading ? "..." : `Buy ${env.type}`}
                   </button>
                 </div>
-              ))}
+                );
+              })}
             </div>
             {/* Open Envelopes */}
             {unopenedEnvs.length > 0 && (

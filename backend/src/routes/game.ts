@@ -3,6 +3,21 @@ import { getDb } from '../db';
 
 const router = Router();
 
+// Public game config
+router.get('/config', (req, res) => {
+  const db = getDb();
+  const keys = ['cosmicPriceUsdc', 'feeBuy', 'feeSell', 'feeMarketplace',
+    'envelopeBronzeCost', 'envelopeSilverCost', 'envelopeGoldCost',
+    'stakePerUnit', 'stakeBoostPercent', 'stakeMaxBoost',
+    'fuelCommon', 'fuelUncommon', 'fuelRare', 'fuelUltrarare', 'fuelEpic', 'fuelLegendary'];
+  const config: Record<string, string> = {};
+  for (const key of keys) {
+    const row = db.prepare('SELECT value FROM game_config WHERE key = ?').get(key) as any;
+    if (row) config[key] = row.value;
+  }
+  res.json(config);
+});
+
 // Login with wallet signature
 router.post('/login', (req, res) => {
   const db = getDb();
