@@ -1,0 +1,9 @@
+{
+  "name": "cosmicminers",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:frontend": "cd app && npx next build",
+    "start": "cd backend && npx tsx src/index.ts"
+  }
+}

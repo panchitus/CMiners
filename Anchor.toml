@@ -1,0 +1,20 @@
+[toolchain]
+anchor_version = "0.30.1"
+
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+cosmicminers = "Fake111111111111111111111111111111111111111"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npx ts-mocha -t 1000000 tests/**/*.ts"
+
+[[test.genesis]]
+address = "Fake111111111111111111111111111111111111111"
+program = "programs/cosmicminers/target/deploy/cosmicminers.so"

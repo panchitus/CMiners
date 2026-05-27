@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cosmic-primary: #6c5ce7;
+  --color-cosmic-secondary: #00cec9;
+  --color-cosmic-dark: #0a0a1a;
+  --color-cosmic-card: #1a1a3e;
+  --color-cosmic-gold: #fdcb6e;
+  --color-cosmic-common: #b2bec3;
+  --color-cosmic-rare: #00cec9;
+  --color-cosmic-legendary: #fdcb6e;
+}
+
+body {
+  background: #0a0a1a;
+  color: white;
+  font-family: 'Geist', sans-serif;
+}
+
+.stars-bg {
+  background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 50px 160px, #ddd, transparent),
+    radial-gradient(2px 2px at 90px 40px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 30px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 200px 200px;
+}
+
+.ship-card {
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #1a1a3e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.ship-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+}
+
+.rarity-common { border-color: #b2bec3; }
+.rarity-rare { border-color: #00cec9; box-shadow: 0 0 15px rgba(0, 206, 201, 0.2); }
+.rarity-legendary { border-color: #fdcb6e; box-shadow: 0 0 20px rgba(253, 203, 110, 0.3); }
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  color: white;
+  transition: all 0.3s;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  transition: all 0.3s;
+  background: linear-gradient(135deg, #00cec9, #55efc4);
+  color: #0a0a1a;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(108, 92, 231, 0.5), 0 0 20px rgba(108, 92, 231, 0.3);
+}

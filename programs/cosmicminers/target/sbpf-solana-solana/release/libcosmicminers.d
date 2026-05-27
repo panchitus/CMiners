@@ -1,0 +1,1 @@
+C:\Users\LENOVO\Desktop\Cminers\cminers-dapp\programs\cosmicminers\target\sbpf-solana-solana\release\libcosmicminers.rlib: C:\Users\LENOVO\Desktop\Cminers\cminers-dapp\programs\cosmicminers\src\lib.rs
