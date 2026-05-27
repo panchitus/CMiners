@@ -24,7 +24,7 @@ const frontendPath = path.resolve(__dirname, '../../app/out');
 app.use(express.static(frontendPath));
 
 // SPA fallback: all non-API routes serve index.html
-app.get('*', (req, res) => {
+app.all('*', (req, res) => {
   if (req.path.startsWith('/api')) return res.status(404).json({ error: 'Not found' });
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
